@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Management - Staff & Locations</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { color: #2c3e50; border-bottom: 2px solid #f39c12; padding-bottom: 10px; }
+        form { display: grid; gap: 15px; grid-template-columns: 1fr 1fr; margin-bottom: 20px; }
+        .full-width { grid-column: span 2; }
+        input, select { padding: 10px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; }
+        button { background-color: #f39c12; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; grid-column: span 2; }
+        button:hover { background-color: #d68910; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9em; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
+    <a href="/" style="font-weight: bold; color: #7f8c8d; text-decoration: none; font-size: 1.2em;">🏠 Back to Dashboard</a>
+</div>
+
+<div class="container">
+    <h2>1. Register Pharmacy Location</h2>
+    <form action="/add_pharmacy" method="POST">
+        <input type="text" name="name" placeholder="Pharmacy Name (e.g., Apollo Pharmacy)" required>
+        <input type="text" name="address" placeholder="Full Address" required>
+        <button type="submit">Add Pharmacy</button>
+    </form>
+</div>
+
+<div class="container">
+    <h2>2. Register Employee</h2>
+    <form action="/add_employee" method="POST">
+        <input type="text" name="emp_id" placeholder="Employee ID (e.g., EMP-01)" required>
+        <input type="text" name="name" placeholder="Full Name" required>
+        <button type="submit">Add Employee</button>
+    </form>
+</div>
+
+<div class="container">
+    <h2>3. Assign Shift (Work)</h2>
+    <form action="/assign_shift" method="POST">
+        <select name="emp_id" required>
+            <option value="" disabled selected>Select Employee</option>
+            {% for emp in employees %}
+            <option value="{{ emp.Id }}">{{ emp.Id }} - {{ emp.Name }}</option>
+            {% endfor %}
+        </select>
+        
+        <select name="pharmacy_name" required>
+            <option value="" disabled selected>Select Pharmacy</option>
+            {% for rx in pharmacies %}
+            <option value="{{ rx.Name }}">{{ rx.Name }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="time" name="shift_start" required title="Shift Start Time">
+        <input type="time" name="shift_end" required title="Shift End Time">
+        <button type="submit">Assign Shift</button>
+    </form>
+
+    <h2 style="margin-top: 30px;">Shift Roster</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Work ID</th>
+                <th>Employee Name</th>
+                <th>Pharmacy Location</th>
+                <th>Shift Start</th>
+                <th>Shift End</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in schedules %}
+            <tr>
+                <td>{{ s.Work_id }}</td>
+                <td>{{ s.Employee_Name }}</td>
+                <td>{{ s.Pharmacy_Name }}</td>
+                <td>{{ s.Shift_start }}</td>
+                <td>{{ s.Shift_end }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

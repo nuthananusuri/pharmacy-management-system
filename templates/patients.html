@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Management - Patient Portal</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; border-bottom: 2px solid #2ecc71; padding-bottom: 10px; }
+        form { display: grid; gap: 15px; margin-bottom: 30px; grid-template-columns: 1fr 1fr; }
+        .full-width { grid-column: span 2; }
+        input, select { padding: 10px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; }
+        button { background-color: #2ecc71; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; grid-column: span 2; }
+        button:hover { background-color: #27ae60; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.9em; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
+    <a href="/" style="margin-right: 15px; font-weight: bold; color: #7f8c8d; text-decoration: none;">🏠 Home Dashboard</a>
+    <a href="/doctors" style="margin-right: 15px; font-weight: bold; color: #3498db; text-decoration: none;">Doctor Portal</a>
+    <a href="/patients" style="margin-right: 15px; font-weight: bold; color: #2ecc71; text-decoration: none;">Patient Portal</a>
+    <a href="/drugs" style="margin-right: 15px; font-weight: bold; color: #9b59b6; text-decoration: none;">Drug Inventory</a>
+    <a href="/prescriptions" style="font-weight: bold; color: #e74c3c; text-decoration: none;">Prescriptions</a>
+    
+</div>
+
+<div class="container">
+        <h2>Register New Patient</h2>
+    <form action="/add_patient" method="POST">
+        <input type="text" name="patient_id" placeholder="Patient ID (e.g., PT-001)" required>
+        <select name="sex" required>
+            <option value="" disabled selected>Select Sex</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <input type="text" name="first_name" placeholder="First Name" required>
+        <input type="text" name="middle_name" placeholder="Middle Name">
+        <input type="text" name="last_name" placeholder="Last Name" required>
+        <input type="text" name="contact_no" placeholder="Contact Number" required>
+        <input type="text" name="address" placeholder="Full Address" class="full-width" required>
+        <button type="submit">Register Patient</button>
+    </form>
+
+    <h2>Patient Records</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Sex</th>
+                <th>Contact</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pt in patients %}
+            <tr>
+                <td>{{ pt.Patient_id }}</td>
+                <td>{{ pt.First_name }} {{ pt.Last_name }}</td>
+                <td>{{ pt.Sex }}</td>
+                <td>{{ pt.Contact_no }}</td>
+                <td>{{ pt.Address }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

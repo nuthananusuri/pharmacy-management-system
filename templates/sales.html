@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Management - Sales & Pricing</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; border-bottom: 2px solid #1abc9c; padding-bottom: 10px; }
+        form { display: grid; gap: 15px; margin-bottom: 30px; }
+        input, select { padding: 12px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; font-size: 1em; }
+        button { background-color: #1abc9c; color: white; border: none; padding: 12px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 1.1em; }
+        button:hover { background-color: #16a085; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<div style="text-align: center; margin-top: 10px; margin-bottom: 30px;">
+    <a href="/" style="font-weight: bold; color: #7f8c8d; text-decoration: none; font-size: 1.2em;">🏠 Back to Dashboard</a>
+</div>
+
+<div class="container">
+    <h2>Set Drug Pricing at Location</h2>
+    <form action="/add_sale" method="POST">
+        
+        <select name="pharmacy_name" required>
+            <option value="" disabled selected>Select Pharmacy Location</option>
+            {% for rx in pharmacies %}
+            <option value="{{ rx.Name }}">{{ rx.Name }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="trade_name" required>
+            <option value="" disabled selected>Select Drug</option>
+            {% for drug in drugs %}
+            <option value="{{ drug.Trade_name }}">{{ drug.Trade_name }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="number" step="0.01" name="price" placeholder="Price (e.g., 150.50)" required>
+        
+        <button type="submit">Add to Sales Catalog</button>
+    </form>
+
+    <h2 style="margin-top: 40px;">Current Pricing Catalog</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Sale ID</th>
+                <th>Pharmacy Location</th>
+                <th>Drug Name</th>
+                <th>Price (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sales %}
+            <tr>
+                <td>{{ s.Sell_id }}</td>
+                <td>{{ s.Pharmacy_Name }}</td>
+                <td>{{ s.Trade_name }}</td>
+                <td>₹{{ s.Price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
